@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lexicon — Early Literacy, School Readiness &amp; Room Hire, Oxford Falls</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1c2f4a;
+    --navy-2:#16253c;
+    --cream:#faf6ee;
+    --cream-2:#f2ead9;
+    --coral:#d97a53;
+    --sage:#8a9b7a;
+    --gold:#d6a13c;
+    --dusty:#7f9cb0;
+    --ink:#22252b;
+    --muted:#5b6472;
+    --line:#e4ddce;
+    --radius:14px;
+    --shadow:0 20px 50px -20px rgba(28,47,74,0.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Playfair Display',serif;}
+  .script{font-family:'Dancing Script',cursive;}
+  a{text-decoration:none;color:inherit;}
+  img,svg{display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-size:12.5px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--coral);font-weight:600;margin-bottom:14px;display:inline-block;
+  }
+  .leaf{width:14px;height:14px;color:var(--sage);display:inline-block;vertical-align:middle;}
+
+  /* ---------- DECORATIVE: leaf divider & illustration ---------- */
+  .leaf-divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 22px;}
+  .leaf-divider .line{width:110px;height:1px;background:var(--line);}
+  .leaf-icon{width:16px;height:16px;color:var(--sage);flex-shrink:0;}
+  .hero-illustration-wrap{display:flex;justify-content:center;margin-bottom:20px;}
+  .hero-illustration{width:min(300px,70%);height:auto;}
+  .corner-leaves{position:absolute;pointer-events:none;opacity:0.20;z-index:0;}
+  .corner-leaves.top-left{top:20px;left:20px;width:90px;height:90px;transform:scaleX(-1);}
+  .corner-leaves.bottom-right{bottom:20px;right:20px;width:90px;height:90px;}
+  section .wrap{position:relative;z-index:1;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(250,246,238,0.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;max-width:1180px;margin:0 auto;}
+  .logo{font-family:'Playfair Display',serif;font-size:23px;font-weight:700;color:var(--navy);letter-spacing:0.03em;}
+  .navlinks{display:flex;gap:34px;font-size:14.5px;font-weight:500;color:var(--navy);}
+  .navlinks a{opacity:0.8;transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--navy);color:#fff;padding:11px 22px;border-radius:999px;
+    font-size:14px;font-weight:600;transition:transform .2s, background .2s;
+  }
+  .nav-cta:hover{background:var(--coral);transform:translateY(-1px);}
+  .menu-btn{display:none;background:none;border:none;font-size:26px;color:var(--navy);cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;padding:90px 32px 90px;overflow:hidden;
+    background:
+      radial-gradient(circle at 85% 8%, rgba(217,122,83,0.14), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(138,155,122,0.14), transparent 42%),
+      var(--cream);
+  }
+  .hero-inner{max-width:900px;margin:0 auto;text-align:center;}
+  .hero .brand-mark{
+    font-size:clamp(44px,7vw,78px);color:var(--navy);font-weight:700;
+    letter-spacing:0.04em;text-transform:uppercase;line-height:1;margin-bottom:18px;
+  }
+  .split-sub{
+    font-size:14px;letter-spacing:0.16em;text-transform:uppercase;font-weight:600;
+    display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:26px;flex-wrap:wrap;
+  }
+  .split-sub .a{color:var(--coral);}
+  .split-sub .b{color:var(--sage);}
+  .split-sub .div{width:1px;height:16px;background:var(--line);}
+  .hero p.tagline{
+    font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(17px,2vw,21px);
+    color:var(--navy);max-width:640px;margin:0 auto 20px;line-height:1.5;
+  }
+  .hero p.sub{
+    font-size:15.5px;color:var(--muted);max-width:560px;margin:0 auto 38px;
+  }
+  .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:44px;}
+  .btn{
+    padding:15px 30px;border-radius:999px;font-weight:600;font-size:15px;
+    display:inline-flex;align-items:center;gap:8px;transition:all .2s;cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 12px 24px -8px rgba(217,122,83,0.45);}
+  .btn-primary:hover{background:var(--navy);transform:translateY(-2px);}
+  .btn-secondary{background:transparent;color:var(--navy);border:1.5px solid var(--navy);}
+  .btn-secondary:hover{background:var(--navy);color:#fff;}
+  .trust-bar{
+    display:flex;gap:38px;justify-content:center;flex-wrap:wrap;
+    padding-top:32px;border-top:1px solid var(--line);max-width:820px;margin:0 auto;
+  }
+  .trust-item{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--muted);font-weight:500;}
+  .trust-item svg{width:18px;height:18px;color:var(--coral);flex-shrink:0;}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:96px 32px;}
+  .section-head{max-width:680px;margin:0 auto 56px;text-align:center;}
+  .section-head h2{font-size:clamp(28px,3.6vw,42px);color:var(--navy);font-weight:600;line-height:1.2;}
+  .section-head p{color:var(--muted);font-size:16.5px;margin-top:16px;}
+
+  /* ---------- PROGRAMS STRIP ---------- */
+  .programs{background:var(--cream);}
+  .programs-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:1080px;margin:0 auto;
+  }
+  .program-item{
+    text-align:center;padding:0 24px;border-left:1px solid var(--line);
+  }
+  .program-item:first-child{border-left:none;}
+  .program-icon{
+    width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    margin:0 auto 20px;
+  }
+  .program-icon svg{width:32px;height:32px;}
+  .program-item h3{font-size:15px;letter-spacing:0.06em;text-transform:uppercase;color:var(--navy);margin-bottom:10px;font-weight:700;}
+  .program-item p{font-size:13.5px;color:var(--muted);line-height:1.55;}
+
+  /* ---------- PROBLEM ---------- */
+  .problem{background:var(--navy);color:#fff;}
+  .problem .eyebrow{color:var(--gold);}
+  .problem .section-head h2{color:#fff;}
+  .problem .section-head p{color:rgba(255,255,255,0.65);}
+  .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1000px;margin:0 auto;}
+  .problem-card{
+    background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);
+    border-radius:var(--radius);padding:36px 32px;
+  }
+  .problem-card h3{font-size:20px;margin-bottom:18px;font-weight:600;}
+  .problem-card:nth-child(1) h3{color:var(--coral);}
+  .problem-card:nth-child(1) li::before{color:var(--coral);}
+  .problem-card:nth-child(2) h3{color:var(--dusty);}
+  .problem-card:nth-child(2) li::before{color:var(--dusty);}
+  .problem-card ul{list-style:none;}
+  .problem-card li{
+    padding:10px 0 10px 26px;position:relative;color:rgba(255,255,255,0.82);font-size:15px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .problem-card li:last-child{border-bottom:none;}
+  .problem-card li::before{content:"—";position:absolute;left:0;}
+
+  /* ---------- SOLUTION ---------- */
+  .solution-inner{
+    max-width:900px;margin:0 auto;text-align:center;
+  }
+  .solution-inner h2{font-size:clamp(30px,4vw,46px);color:var(--navy);font-weight:600;line-height:1.25;margin-bottom:26px;}
+  .solution-inner h2 em{color:var(--coral);font-style:italic;}
+  .solution-inner p{color:var(--muted);font-size:17px;max-width:660px;margin:0 auto;}
+
+  /* ---------- SPACE SHOWCASE ---------- */
+  .showcase{background:var(--cream-2);}
+  .card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;max-width:1000px;margin:0 auto;}
+  .space-card{
+    background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid var(--line);transition:transform .25s;
+  }
+  .space-card:hover{transform:translateY(-6px);}
+  .card-photo{
+    height:190px;position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .space-card:nth-child(1) .card-photo{background:linear-gradient(135deg,var(--coral),#b85d38);}
+  .space-card:nth-child(2) .card-photo{background:linear-gradient(135deg,var(--sage),#66795a);}
+  .space-card:nth-child(3) .card-photo{background:linear-gradient(135deg,var(--dusty),#5c7d92);}
+  .space-card:nth-child(4) .card-photo{background:linear-gradient(135deg,var(--gold),#b17f22);}
+  .card-photo svg{width:44px;height:44px;color:rgba(255,255,255,0.75);}
+  .card-photo span{
+    position:absolute;bottom:10px;right:12px;font-size:10.5px;color:rgba(255,255,255,0.7);
+    letter-spacing:0.05em;text-transform:uppercase;
+  }
+  .card-body{padding:26px 28px 30px;}
+  .card-body h3{font-size:19px;color:var(--navy);margin-bottom:10px;font-weight:600;}
+  .card-body p{font-size:14.5px;color:var(--muted);}
+
+  /* ---------- PRICING ---------- */
+  .pricing-box{
+    max-width:640px;margin:0 auto;background:var(--navy);border-radius:20px;
+    padding:56px 48px;text-align:center;color:#fff;box-shadow:var(--shadow);
+  }
+  .price-tag{font-family:'Playfair Display',serif;font-size:64px;font-weight:700;color:var(--gold);margin:18px 0 6px;}
+  .price-tag sup{font-size:22px;top:-24px;position:relative;font-family:'Inter',sans-serif;font-weight:600;}
+  .price-tag small{font-size:17px;font-family:'Inter',sans-serif;color:rgba(255,255,255,0.6);font-weight:500;}
+  .price-includes{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:30px 0 34px;
+  }
+  .price-includes span{
+    font-size:13.5px;background:rgba(255,255,255,0.08);padding:8px 16px;border-radius:999px;
+    color:rgba(255,255,255,0.85);border:1px solid rgba(255,255,255,0.15);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--cream-2);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1080px;margin:0 auto;align-items:center;}
+  .about-photo{
+    height:420px;border-radius:var(--radius);
+    background:linear-gradient(160deg,var(--coral) 0%, var(--gold) 40%, var(--sage) 70%, var(--dusty) 100%);
+    position:relative;overflow:hidden;
+  }
+  .about-photo::after{
+    content:"[ Add photo: Lexicon exterior / interior, Oxford Falls ]";
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:30px;color:rgba(255,255,255,0.9);font-size:13px;font-weight:500;
+    background:rgba(28,47,74,0.3);
+  }
+  .about-copy h2{font-size:clamp(28px,3.4vw,38px);color:var(--navy);font-weight:600;margin-bottom:22px;line-height:1.25;}
+  .about-copy p{color:var(--muted);font-size:15.5px;margin-bottom:16px;}
+  .about-tags{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+  .about-tags span{
+    font-size:13px;font-weight:600;color:var(--navy);background:#fff;
+    padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+  }
+  .about-tags span:nth-child(1){border-color:var(--coral);}
+  .about-tags span:nth-child(2){border-color:var(--sage);}
+  .about-tags span:nth-child(3){border-color:var(--dusty);}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    background:var(--navy);color:#fff;text-align:center;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(217,122,83,0.20), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(138,155,122,0.16), transparent 45%);
+  }
+  .final-cta h2{font-size:clamp(30px,4.2vw,48px);font-weight:600;margin-bottom:20px;}
+  .final-cta p{color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto 36px;font-size:16.5px;}
+  .final-cta .cta-row{margin-bottom:16px;}
+
+  footer{background:var(--navy-2);color:rgba(255,255,255,0.65);padding:48px 32px 32px;}
+  .footer-inner{
+    max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;
+    flex-wrap:wrap;gap:24px;border-top:1px solid rgba(255,255,255,0.12);padding-top:32px;
+  }
+  .footer-brand{font-family:'Playfair Display',serif;color:#fff;font-size:19px;margin-bottom:8px;}
+  footer .fine{font-size:12.5px;max-width:480px;color:rgba(255,255,255,0.45);}
+  .footer-tagline{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    text-align:center;font-size:22px;color:var(--sage);padding:0 32px 28px;
+  }
+  .footer-tagline .leaf-icon{width:18px;height:18px;}
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .menu-btn{display:block;}
+    .problem-grid,.card-grid,.about-grid,.programs-grid{grid-template-columns:1fr;}
+    .program-item{border-left:none;border-top:1px solid var(--line);padding:32px 12px 0;}
+    .program-item:first-child{border-top:none;padding-top:0;}
+    .about-photo{height:280px;}
+    section{padding:64px 22px;}
+    .hero{padding:64px 22px 60px;}
+  }
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 24 24">
+    <path d="M4 20c0-9 7-16 16-16 0 9-7 16-16 16z" fill="currentColor"/>
+    <path d="M4 20c4-4 8-8 16-16" stroke="currentColor" stroke-width="1" fill="none" opacity="0.5"/>
+  </symbol>
+</svg>
+
+<header>
+  <nav>
+    <div class="logo">Lexicon</div>
+    <div class="navlinks">
+      <a href="#programs">Programs</a>
+      <a href="#space">The Space</a>
+      <a href="#tutors">Room Hire</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+    </div>
+    <a href="#book" class="nav-cta">Enrol / Book</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-illustration-wrap">
+      <svg class="hero-illustration" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- canopy leaves -->
+        <g>
+          <use href="#leaf" x="110" y="40" width="26" height="26" fill="var(--coral)" transform="rotate(-25 123 53)"/>
+          <use href="#leaf" x="145" y="30" width="24" height="24" fill="var(--sage)" transform="rotate(5 157 42)"/>
+          <use href="#leaf" x="175" y="45" width="24" height="24" fill="var(--gold)" transform="rotate(35 187 57)"/>
+          <use href="#leaf" x="90" y="65" width="22" height="22" fill="var(--dusty)" transform="rotate(-45 101 76)"/>
+          <use href="#leaf" x="130" y="60" width="26" height="26" fill="var(--navy)" opacity="0.55" transform="rotate(-5 143 73)"/>
+          <use href="#leaf" x="165" y="75" width="22" height="22" fill="var(--sage)" transform="rotate(20 176 86)"/>
+          <use href="#leaf" x="195" y="70" width="22" height="22" fill="var(--coral)" transform="rotate(50 206 81)"/>
+          <use href="#leaf" x="105" y="90" width="20" height="20" fill="var(--gold)" transform="rotate(-15 115 100)"/>
+          <use href="#leaf" x="150" y="95" width="22" height="22" fill="var(--dusty)" transform="rotate(10 161 106)"/>
+          <use href="#leaf" x="180" y="98" width="20" height="20" fill="var(--sage)" transform="rotate(40 190 108)"/>
+        </g>
+        <!-- star -->
+        <path d="M232 55 l3.5 8.5 9 1 -6.7 6.3 1.7 9 -7.5-4.8 -7.5 4.8 1.7-9 -6.7-6.3 9-1z" fill="var(--gold)"/>
+        <!-- trunk + branches -->
+        <path d="M150 258 C148 220 152 185 150 150" stroke="var(--navy)" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M150 190 C138 175 122 165 105 158" stroke="var(--navy)" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M150 165 C162 150 178 140 195 133" stroke="var(--navy)" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- open book -->
+        <path d="M70 262 Q150 240 230 262 L230 278 Q150 258 70 278 Z" fill="var(--navy)"/>
+        <path d="M70 260 Q150 238 230 260" fill="none" stroke="var(--coral)" stroke-width="2.5" opacity="0.6"/>
+        <path d="M70 256 Q150 234 230 256" fill="none" stroke="var(--sage)" stroke-width="2.5" opacity="0.5"/>
+        <!-- child sitting reading (left) -->
+        <circle cx="98" cy="242" r="7" fill="var(--navy)"/>
+        <path d="M86 260 Q98 244 112 260 Z" fill="var(--navy)"/>
+        <rect x="90" y="250" width="15" height="9" rx="1.5" fill="var(--dusty)" transform="rotate(-8 97 254)"/>
+        <!-- child playing with blocks (right) -->
+        <circle cx="205" cy="244" r="7" fill="var(--navy)"/>
+        <rect x="197" y="251" width="16" height="18" rx="4" fill="var(--navy)"/>
+        <rect x="216" y="256" width="10" height="10" fill="var(--coral)"/>
+        <rect x="216" y="245" width="10" height="10" fill="var(--gold)"/>
+      </svg>
+    </div>
+    <span class="eyebrow">Oxford Falls · Northern Beaches</span>
+    <div class="brand-mark">Lexicon</div>
+    <div class="split-sub">
+      <span class="a">School Readiness</span>
+      <span class="div"></span>
+      <span class="b">Early Literacy</span>
+    </div>
+    <div class="leaf-divider"><span class="line"></span><svg class="leaf-icon"><use href="#leaf"/></svg><span class="line"></span></div>
+    <p class="tagline">Building strong foundations for confident learners, from their first years of learning through the early years of primary school.</p>
+    <p class="sub">The same Oxford Falls space is also available by the hour for visiting tutors and teachers who want a professional room of their own.</p>
+    <div class="cta-row">
+      <a href="#programs" class="btn btn-primary">Explore Our Programs →</a>
+      <a href="#tutors" class="btn btn-secondary">Rent a Room</a>
+    </div>
+    <div class="trust-bar">
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6-9 6-9-6z"/><path d="M3 9v6l9 6 9-6V9"/></svg>Oxford Falls, Northern Beaches</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>On-site parking</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>Private &amp; group rooms</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS STRIP -->
+<section class="programs" id="programs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our Programs</span>
+      <h2>Growing confident learners, one stage at a time</h2>
+    </div>
+    <div class="programs-grid">
+      <div class="program-item">
+        <div class="program-icon" style="background:rgba(217,122,83,0.14);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d97a53" stroke-width="1.6"><path d="M4 6c4 0 6 1 8 3 2-2 4-3 8-3v13c-4 0-6 1-8 3-2-2-4-3-8-3V6z"/></svg>
+        </div>
+        <h3>School Readiness</h3>
+        <p>Building confidence, independence and essential skills for a smooth and successful transition.</p>
+      </div>
+      <div class="program-item">
+        <div class="program-icon" style="background:rgba(138,155,122,0.16);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8a9b7a" stroke-width="1.6"><path d="M4 6c4 0 6 1 8 3 2-2 4-3 8-3v13c-4 0-6 1-8 3-2-2-4-3-8-3V6z"/><path d="M12 9c0-1.5 1.5-2.5 3-1.5" /></svg>
+        </div>
+        <h3>Early Literacy</h3>
+        <p>Evidence-based programs that nurture language, phonics, comprehension and a love of reading.</p>
+      </div>
+      <div class="program-item">
+        <div class="program-icon" style="background:rgba(214,161,60,0.16);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d6a13c" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M4 20c0-3 2.2-5 5-5s5 2 5 5"/></svg>
+        </div>
+        <h3>Developing Skills</h3>
+        <p>Supporting growth in communication, thinking, social-emotional and learning skills.</p>
+      </div>
+      <div class="program-item">
+        <div class="program-icon" style="background:rgba(127,156,176,0.16);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7f9cb0" stroke-width="1.6"><path d="M4 20V10l8-5 8 5v10"/><path d="M9 20v-6h6v6"/><path d="M12 3v2"/></svg>
+        </div>
+        <h3>Open for Enrolment</h3>
+        <p>Enrolments now open for children from preschool age through the early years of primary school.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Two Needs, One Address</span>
+      <h2>Early learning and professional tutoring, done properly</h2>
+      <p>Neither a rushed home visit nor a generic playgroup builds real confidence — for a preschooler, or for the tutor working with one.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <h3>For Parents &amp; Carers</h3>
+        <ul>
+          <li>Worried about school readiness gaps before Kindergarten</li>
+          <li>Hard to find evidence-based literacy support nearby</li>
+          <li>Want consistent, qualified instruction, not a drop-in playgroup</li>
+          <li>Need a safe, professional environment for young learners</li>
+        </ul>
+      </div>
+      <div class="problem-card">
+        <h3>For Tutors &amp; Teachers</h3>
+        <ul>
+          <li>No professional space to bring clients to</li>
+          <li>Home visits raise safety and liability questions</li>
+          <li>Cafes are noisy, public, and hard to teach in</li>
+          <li>Nowhere to run group sessions properly</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" style="position:relative;overflow:hidden;">
+  <svg class="corner-leaves top-left" viewBox="0 0 24 24"><use href="#leaf" fill="var(--sage)"/></svg>
+  <svg class="corner-leaves bottom-right" viewBox="0 0 24 24"><use href="#leaf" fill="var(--coral)"/></svg>
+  <div class="wrap solution-inner">
+    <span class="eyebrow">The Solution</span>
+    <h2>One address, <em>built for early learning</em> — and the tutors who extend it.</h2>
+    <p>Lexicon runs school readiness and early literacy programs from a dedicated Oxford Falls space. When the room isn't in a Lexicon class, it's available to hire by the hour for other tutors and teachers who want the same professional standard.</p>
+  </div>
+</section>
+
+<!-- SPACE SHOWCASE -->
+<section class="showcase" id="space">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Space</span>
+      <h2>Every room designed to be used, not just booked</h2>
+      <p>[Photos to be added — cards below use placeholder panels]</p>
+    </div>
+    <div class="card-grid">
+      <div class="space-card">
+        <div class="card-photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+          <span>[Add photo]</span>
+        </div>
+        <div class="card-body">
+          <h3>Private 1:1 Rooms</h3>
+          <p>Quiet, enclosed rooms for one-on-one tutoring — no distractions, no interruptions.</p>
+        </div>
+      </div>
+      <div class="space-card">
+        <div class="card-photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="2"/><circle cx="17" cy="9" r="2"/><path d="M4 19c0-3 2.5-5 5-5s5 2 5 5M13 19c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5"/></svg>
+          <span>[Add photo]</span>
+        </div>
+        <div class="card-body">
+          <h3>Small Group Rooms</h3>
+          <p>Larger rooms suited to small-group tutoring, workshops, or exam prep sessions.</p>
+        </div>
+      </div>
+      <div class="space-card">
+        <div class="card-photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="8" width="20" height="9" rx="2"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>
+          <span>[Add photo]</span>
+        </div>
+        <div class="card-body">
+          <h3>On-Site Parking</h3>
+          <p>Straightforward parking on arrival — no circling the block before a lesson.</p>
+        </div>
+      </div>
+      <div class="space-card">
+        <div class="card-photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>
+          <span>[Add photo]</span>
+        </div>
+        <div class="card-body">
+          <h3>Whiteboards, AV &amp; Wifi</h3>
+          <p>Rooms equipped with whiteboards, screen/AV access, and reliable wifi — ready to teach the moment you walk in.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOM HIRE FOR TUTORS -->
+<section id="tutors">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Room Hire</span>
+      <h2>Turn up. Teach. Nothing else to manage.</h2>
+      <p>Hire a room by the hour — private or small-group — fully equipped, in a location parents already trust.</p>
+    </div>
+    <div style="text-align:center;">
+      <a href="#pricing" class="btn btn-primary">See Room Pricing →</a>
+    </div>
+  </div>
+</section>
+
+<!-- LEXICON PROGRAMS / PARENTS -->
+<section id="parents" style="background:var(--cream-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Lexicon Programs</span>
+      <h2>School readiness and early literacy, done properly</h2>
+      <p>Oxford Falls, on-site parking, private rooms — a consistent, professional setting, every session, every week.</p>
+    </div>
+    <div style="text-align:center;">
+      <a href="#book" class="btn btn-primary">Enquire About Enrolment →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Room Hire Pricing</span>
+      <h2>Simple, transparent hourly rate for tutors</h2>
+      <p>This rate covers hourly room hire only. Lexicon program fees are separate — available on enquiry.</p>
+    </div>
+    <div class="pricing-box">
+      <div class="eyebrow" style="color:var(--gold);">Room Hire</div>
+      <div class="price-tag"><sup>$</sup>30<small>/ hour AUD</small></div>
+      <p style="color:rgba(255,255,255,0.65);font-size:14.5px;">[Confirm: per room, per hour — adjust if pricing differs for group rooms]</p>
+      <div class="price-includes">
+        <span>Wifi included</span>
+        <span>Whiteboard &amp; AV</span>
+        <span>On-site parking</span>
+        <span>No lock-in contract</span>
+      </div>
+      <a href="#book" class="btn btn-primary">Reserve a Room →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about" style="position:relative;overflow:hidden;">
+  <svg class="corner-leaves top-left" viewBox="0 0 24 24"><use href="#leaf" fill="var(--gold)"/></svg>
+  <svg class="corner-leaves bottom-right" viewBox="0 0 24 24"><use href="#leaf" fill="var(--dusty)"/></svg>
+  <div class="wrap about-grid">
+    <div class="about-photo"></div>
+    <div class="about-copy">
+      <span class="eyebrow">About Lexicon</span>
+      <h2>A quiet corner of Oxford Falls, made for learning</h2>
+      <p>Lexicon sits in Oxford Falls, on the Northern Beaches — away from traffic and noise, but still an easy drive from anywhere on the peninsula. The space runs Lexicon's own school readiness and early literacy programs, and is also available for private hire by other tutors and teachers.</p>
+      <p>[Founder / origin story placeholder — add a short paragraph on why Lexicon was created, who leads the programs, and any relevant qualifications. Keep it personal and specific; this is the section visitors read to decide if they trust you.]</p>
+      <div class="about-tags">
+        <span>Quiet location</span>
+        <span>Professional rooms</span>
+        <span>Central &amp; convenient</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="book">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--coral);">Get Started</span>
+    <h2>Growing confident learners starts here</h2>
+    <p>Enquire about a Lexicon program for your child, or reserve a room for your own tutoring — whichever brought you here.</p>
+    <div class="cta-row">
+      <a href="#" class="btn btn-primary">Enquire About Programs →</a>
+      <a href="#" class="btn btn-secondary" style="color:#fff;border-color:rgba(255,255,255,0.4);">Reserve a Room →</a>
+    </div>
+    <p style="font-size:12.5px;color:rgba(255,255,255,0.4);margin-top:8px;">[Replace these buttons' links with your enquiry form and live booking calendar — e.g. Calendly]</p>
+  </div>
+</section>
+
+<div class="footer-tagline script">
+  <svg class="leaf-icon"><use href="#leaf"/></svg>
+  Growing confident learners. <em>Every step. Every year.</em>
+  <svg class="leaf-icon" style="transform:scaleX(-1);"><use href="#leaf"/></svg>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Lexicon</div>
+      <div class="fine">Oxford Falls, Northern Beaches, NSW</div>
+    </div>
+    <div class="fine">
+      [Add contact details: phone / email / booking link]<br>
+      Private room hire also available for visiting tutors and teachers.<br>
+      © 2026 Lexicon. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
